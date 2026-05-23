@@ -1,0 +1,91 @@
+info:
+  name: v1_events_update
+  type: http
+  seq: 2
+  tags:
+    - v1
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/v1/events/:id/"
+  headers:
+    - name: sessionid
+      value: "{{apiKey}}"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: A unique integer value identifying this event.
+  body:
+    type: json
+    data: |-
+      {
+        "id": 0,
+        "title": "",
+        "venue": "",
+        "date": "",
+        "total_seats": 0,
+        "available_seats": 0,
+        "status": "UPCOMING",
+        "created_at": "",
+        "reservations_count": 0
+      }
+  auth:
+    type: apikey
+    key: sessionid
+    value: "{{apiKey}}"
+    placement: header
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/api/v1/events/:id/"
+      method: PUT
+      headers:
+        - name: sessionid
+          value: "{{apiKey}}"
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: A unique integer value identifying this event.
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "title": "",
+            "venue": "",
+            "date": "",
+            "total_seats": 0,
+            "available_seats": 0,
+            "status": "UPCOMING",
+            "created_at": "",
+            "reservations_count": 0
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "title": "",
+            "venue": "",
+            "date": "",
+            "total_seats": 0,
+            "available_seats": 0,
+            "status": "UPCOMING",
+            "created_at": "",
+            "reservations_count": 0
+          }

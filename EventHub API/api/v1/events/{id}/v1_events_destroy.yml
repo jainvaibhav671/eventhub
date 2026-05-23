@@ -1,0 +1,50 @@
+info:
+  name: v1_events_destroy
+  type: http
+  seq: 4
+  tags:
+    - v1
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/events/:id/"
+  headers:
+    - name: sessionid
+      value: "{{apiKey}}"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: A unique integer value identifying this event.
+  auth:
+    type: apikey
+    key: sessionid
+    value: "{{apiKey}}"
+    placement: header
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 204 Response
+    description: No response body
+    request:
+      url: "{{baseUrl}}/api/v1/events/:id/"
+      method: DELETE
+      headers:
+        - name: sessionid
+          value: "{{apiKey}}"
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: A unique integer value identifying this event.
+    response:
+      status: 204
+      statusText: No Content
+      body:
+        type: text
+        data: ""

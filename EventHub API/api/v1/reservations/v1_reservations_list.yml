@@ -1,0 +1,131 @@
+info:
+  name: v1_reservations_list
+  type: http
+  seq: 1
+  tags:
+    - v1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/reservations/"
+  headers:
+    - name: sessionid
+      value: "{{apiKey}}"
+  params:
+    - name: event
+      value: ""
+      type: query
+      disabled: true
+    - name: ordering
+      value: ""
+      type: query
+      description: Which field to use when ordering the results.
+      disabled: true
+    - name: search
+      value: ""
+      type: query
+      description: A search term.
+      disabled: true
+    - name: status
+      value: CANCELLED
+      type: query
+      description: |-
+        * `PENDING` - Pending
+        * `CONFIRMED` - Confirmed
+        * `CANCELLED` - Cancelled
+      disabled: true
+    - name: status
+      value: CONFIRMED
+      type: query
+      description: |-
+        * `PENDING` - Pending
+        * `CONFIRMED` - Confirmed
+        * `CANCELLED` - Cancelled
+      disabled: true
+    - name: status
+      value: PENDING
+      type: query
+      description: |-
+        * `PENDING` - Pending
+        * `CONFIRMED` - Confirmed
+        * `CANCELLED` - Cancelled
+      disabled: true
+  auth:
+    type: apikey
+    key: sessionid
+    value: "{{apiKey}}"
+    placement: header
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/api/v1/reservations/"
+      method: GET
+      headers:
+        - name: sessionid
+          value: "{{apiKey}}"
+      params:
+        - name: event
+          value: ""
+          type: query
+          disabled: true
+        - name: ordering
+          value: ""
+          type: query
+          description: Which field to use when ordering the results.
+          disabled: true
+        - name: search
+          value: ""
+          type: query
+          description: A search term.
+          disabled: true
+        - name: status
+          value: CANCELLED
+          type: query
+          description: |-
+            * `PENDING` - Pending
+            * `CONFIRMED` - Confirmed
+            * `CANCELLED` - Cancelled
+          disabled: true
+        - name: status
+          value: CONFIRMED
+          type: query
+          description: |-
+            * `PENDING` - Pending
+            * `CONFIRMED` - Confirmed
+            * `CANCELLED` - Cancelled
+          disabled: true
+        - name: status
+          value: PENDING
+          type: query
+          description: |-
+            * `PENDING` - Pending
+            * `CONFIRMED` - Confirmed
+            * `CANCELLED` - Cancelled
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          [
+            {
+              "id": 0,
+              "event": 0,
+              "attendee_name": "",
+              "attendee_email": "",
+              "seats_reserved": 0,
+              "status": "",
+              "created_at": ""
+            }
+          ]

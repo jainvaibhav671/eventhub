@@ -1,0 +1,61 @@
+info:
+  name: v1_reservations_retrieve
+  type: http
+  seq: 1
+  tags:
+    - v1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/reservations/:id/"
+  headers:
+    - name: sessionid
+      value: "{{apiKey}}"
+  params:
+    - name: id
+      value: ""
+      type: path
+      description: A unique integer value identifying this reservation.
+  auth:
+    type: apikey
+    key: sessionid
+    value: "{{apiKey}}"
+    placement: header
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 200 Response
+    request:
+      url: "{{baseUrl}}/api/v1/reservations/:id/"
+      method: GET
+      headers:
+        - name: sessionid
+          value: "{{apiKey}}"
+      params:
+        - name: id
+          value: ""
+          type: path
+          description: A unique integer value identifying this reservation.
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "id": 0,
+            "event": 0,
+            "attendee_name": "",
+            "attendee_email": "",
+            "seats_reserved": 0,
+            "status": "",
+            "created_at": ""
+          }
