@@ -18,5 +18,40 @@ def main():
     execute_from_command_line(sys.argv)
 
 
+def _run(command):
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'eventhub.settings')
+    from django.core.management import execute_from_command_line
+
+    execute_from_command_line([sys.argv[0], command, *sys.argv[1:]])
+
+
+def runserver():
+    _run('runserver')
+
+
+def migrate():
+    _run('migrate')
+
+
+def makemigrations():
+    _run('makemigrations')
+
+
+def shell():
+    _run('shell')
+
+
+def createsuperuser():
+    _run('createsuperuser')
+
+
+def collectstatic():
+    _run('collectstatic')
+
+
+def test():
+    _run('test')
+
+
 if __name__ == '__main__':
     main()
