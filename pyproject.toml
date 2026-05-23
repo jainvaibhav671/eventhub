@@ -4,6 +4,11 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "django>=6.0.5",
-]
+dependencies = ["django>=6.0.5", "djangorestframework>=3.17.1", "django-filter>=25.1"]
+
+[dependency-groups]
+dev = ["django-stubs>=6.0.4", "djangorestframework-stubs>=3.17.0"]
+
+[tool.pyright]
+typeCheckingMode = "basic"
+reportIncompatibleVariableOverride = false
