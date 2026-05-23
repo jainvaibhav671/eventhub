@@ -1,2 +1,2 @@
-from .event import *
-from .reservation import *
+from .event import EventSerializer
+from .reservation import ReservationSerializer
