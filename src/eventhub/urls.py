@@ -6,7 +6,7 @@ from events.views import EventViewSet, ReservationViewSet
 
 router = DefaultRouter()
 router.register(r"events", EventViewSet, basename="event")
-router.register(r"reservations", ReservationViewSet)
+router.register(r"reservations", ReservationViewSet, basename="reservation")
 
 urlpatterns = [
     path("admin/", admin.site.urls),
