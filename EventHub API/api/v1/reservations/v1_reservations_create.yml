@@ -15,13 +15,10 @@ http:
     type: json
     data: |-
       {
-        "id": 0,
-        "event": 0,
-        "attendee_name": "",
-        "attendee_email": "",
-        "seats_reserved": 0,
-        "status": "",
-        "created_at": ""
+        "event": 1,
+        "attendee_name": "Vaibhav",
+        "attendee_email": "user2@example.com",
+        "seats_reserved": 2
       }
   auth:
     type: apikey

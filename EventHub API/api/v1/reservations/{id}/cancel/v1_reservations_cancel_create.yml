@@ -13,20 +13,16 @@ http:
       value: "{{apiKey}}"
   params:
     - name: id
-      value: ""
+      value: "1"
       type: path
       description: A unique integer value identifying this reservation.
   body:
     type: json
     data: |-
       {
-        "id": 0,
-        "event": 0,
-        "attendee_name": "",
-        "attendee_email": "",
-        "seats_reserved": 0,
-        "status": "",
-        "created_at": ""
+        "attendee_name": "Vaibhav",
+        "attendee_email": "user2@example.com",
+        "seats_reserved": 2
       }
   auth:
     type: apikey

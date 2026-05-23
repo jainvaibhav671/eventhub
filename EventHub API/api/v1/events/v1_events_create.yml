@@ -15,21 +15,23 @@ http:
     type: json
     data: |-
       {
-        "id": 0,
-        "title": "",
-        "venue": "",
-        "date": "",
-        "total_seats": 0,
-        "available_seats": 0,
-        "status": "UPCOMING",
-        "created_at": "",
-        "reservations_count": 0
+        "title": "Event 2",
+        "venue": "Bangalore",
+        "date": "2028-08-25",
+        "total_seats": 5000,
+        "available_seats": 4000,
+        "status": "UPCOMING"
       }
   auth:
     type: apikey
     key: sessionid
     value: "{{apiKey}}"
     placement: header
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8000
 
 settings:
   encodeUrl: true

@@ -13,28 +13,25 @@ http:
       value: "{{apiKey}}"
   params:
     - name: id
-      value: ""
+      value: "1"
       type: path
       description: A unique integer value identifying this event.
   body:
     type: json
     data: |-
       {
-        "id": 0,
-        "title": "",
-        "venue": "",
-        "date": "",
-        "total_seats": 0,
-        "available_seats": 0,
-        "status": "UPCOMING",
-        "created_at": "",
-        "reservations_count": 0
+        "date": "2029-08-24"
       }
   auth:
     type: apikey
     key: sessionid
     value: "{{apiKey}}"
     placement: header
+
+runtime:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8000
 
 settings:
   encodeUrl: true
